@@ -7,15 +7,16 @@ int selectedPin = 5;
 int delayTime = 1000;
 
 void setup() {
-  aurafullServo.attach(selectedPin); Serial.begin(74880);
+  aurafullServo.attach(selectedPin); 
+  Serial.begin(74880);
 }
 
 void loop() {
   Serial.println("ROTATING");
-  aurafullServo.write(180); // sets the servo position (valid values are 0 to 108)
+  aurafullServo.write(45); // sets the servo position (valid values are 0 to 180)
   delay(delayTime);
   Serial.println("ROTATING");
-  aurafullServo.write(0);
+  aurafullServo.write(135);
   delay(delayTime);
 } 
 /* According to the data sheet posted in the electrical channel, 
