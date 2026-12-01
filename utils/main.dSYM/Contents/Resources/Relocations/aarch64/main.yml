@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/shriyan/Desktop/GitHub Projects/microController_projects/SASE-Labs-Teleop-Hand-2026-2027/utils/main'
+relocations:     []
+...
