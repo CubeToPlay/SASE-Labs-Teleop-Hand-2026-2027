@@ -16,3 +16,6 @@ ESP-NOW
 # ESP32 Info
 **ESP 1:** 48:9d:31:2f:73:b0
 **ESP 2:** 48:9d:31:2f:93:5c
+
+# Building the file
+`g++ -std=c++20 -Iinclude ./testing/main.cpp ./utils/calculation.hpp -o test_program`

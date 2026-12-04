@@ -1,6 +1,9 @@
 #include <esp_now.h>
 #include <WiFi.h>
 
+float volt[] = {0.1, 0.3, 0.4};
+float angle[] = {10, 20, 30};
+
 typedef struct StructMessage {
   char a[32];
 } StructMessage;
