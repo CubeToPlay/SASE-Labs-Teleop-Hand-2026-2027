@@ -1,0 +1,4 @@
+SENSOR #4
+Test conditions: On bread board, manual bending by pinching the bottom of the sensor and recording corresponding values.
+float[] adcVals = {1500, 1760, 2150, 2500, 2560};
+float[] thetaVals = {0, 45, 90, 135, 180};
