@@ -1,4 +1,4 @@
-//Basic code for reading flex sensor values 
+// Latest version for flex sensor controlled servo as of 12/07/26, uses PID
 #include "../../utils/calculation.hpp"
 
 int val = 0;
@@ -7,9 +7,11 @@ int flexSensorPIN = 4;
 int servoPIN = 5;
 int servoFrequency = 50; // 50 hz
 int servoResolution = 14; // bits
-int delayTime = 500;
+int delayTime = 1;
 int theta;
 int dutyCycle;
+
+float currentAngle = 180;
 
 float adcVals[] = {1500, 1760, 2150, 2500, 2560};
 float thetaVals[] = {0, 45, 90, 135, 180};
@@ -25,7 +27,7 @@ void setServoAngle(int pin, int angle) {
 void setup() {
   Serial.begin(74880);
   pinMode(flexSensorPIN, OUTPUT);
-  ledcAttach(servoPIN, servoFrequency, 14)
+  ledcAttach(servoPIN, servoFrequency, servoResolution);
 }
 
 void loop() {
@@ -37,11 +39,20 @@ void loop() {
   theta = getInterpolation(val, adcVals, thetaVals, 5);
   Serial.print("Corresponding theta: ");
   Serial.println(theta);
+
+  int currentError = currentAngle - theta;
+  currentAngle -= 0.1 * currentError;
+  if (currentAngle > 180) {
+    currentAngle = 180;
+  }
+  if (currentAngle < 0) {
+    currentAngle = 0;
+  }
+  Serial.print("Corresponding angle: ");
+  Serial.println(currentAngle);
   Serial.println("--------------------------");
 
-  setServoAngle(servoPIN, theta);
+  setServoAngle(servoPIN, currentAngle);
 
   delay(delayTime);
 } 
-/* May want to divide or multiply analogRead(OUTPUT_PIN#) 
-by a certain value to get corresponding voltage readings from the voltage divider. */
