@@ -38,7 +38,6 @@ def getTheta(adcVal, adcValsDataTable, thetaValsDataTable):
     actualAngle = thetaValsDataTable[index] + approxAngle
     return actualAngle
     
-
 # Main
 while(True):
     userADCinput = int(input("input a sample ADC value (2400-3000): "))

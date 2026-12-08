@@ -5,6 +5,8 @@ int val = 0;
 //float alpha = 0.8;
 int flexSensorPIN = 4;
 int servoPIN = 5;
+int servoFrequency = 50; // 50 hz
+int servoResolution = 14; // bits
 int delayTime = 500;
 int theta;
 int dutyCycle;
@@ -12,11 +14,18 @@ int dutyCycle;
 float adcVals[] = {1500, 1760, 2150, 2500, 2560};
 float thetaVals[] = {0, 45, 90, 135, 180};
 
+void setServoAngle(int pin, int angle) {
+    int pulseWidth = map(angle, 0, 180, 500, 2500);
+
+    unsigned long duty = (pulseWidth * 16383) / 20000;
+
+    ledcWrite(pin, duty);
+}
 
 void setup() {
   Serial.begin(74880);
   pinMode(flexSensorPIN, OUTPUT);
-  pinMode(servoPIN, OUTPUT);
+  ledcAttach(servoPIN, servoFrequency, 14)
 }
 
 void loop() {
@@ -30,10 +39,7 @@ void loop() {
   Serial.println(theta);
   Serial.println("--------------------------");
 
-  dutyCycle = (int)(255 * theta / 180.0);
-  Serial.print("Ouput duty cycle: ");
-  Serial.println(dutyCycle);
-  analogWrite(servoPIN, dutyCycle);
+  setServoAngle(servoPIN, theta);
 
   delay(delayTime);
 } 
