@@ -16,15 +16,19 @@ int getTableIndex(float inputData, float inputTable[], unsigned int arraySize)
 
 float getInterpolation(float inputData, float inputTable[], float inputReference[], unsigned int arraySize)
 {
-        int index = getTableIndex(inputData, inputTable, arraySize);
-        
-        // slope value that contain degree/volt as the unit
-        float m = (inputReference[index] - inputReference[index - 1]) /(inputTable[index] - inputTable[index - 1]);
+    int index = getTableIndex(inputData, inputTable, arraySize);
 
-        float approxVolt = inputData - inputTable[index];
-        float approxAngle = m * approxVolt;
+    if (index <= 0) {
+        return inputReference[0];
+    }
+    
+    // slope value that contain degree/volt as the unit
+    float m = (inputReference[index] - inputReference[index - 1]) /(inputTable[index] - inputTable[index - 1]);
 
-        float actualAngle = inputReference[index] + approxAngle;
+    float approxVolt = inputData - inputTable[index];
+    float approxAngle = m * approxVolt;
+
+    float actualAngle = inputReference[index] + approxAngle;
     
     return actualAngle;
 }
