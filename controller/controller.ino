@@ -23,8 +23,10 @@ int dutyCycle;
 
 float currentAngle = 180;
 
+float largestVal = 120;
+
 float adcVals[] = {1500, 1760, 2150, 2500, 2560};
-float thetaVals[] = {0, 45, 90, 135, 180};
+float thetaVals[] = {0, largestVal / 4, largestVal / 2, largestVal * 3 / 4, largestVal};
 
 void onDataSent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status) {
   Serial.print("\r\nLast Packet Send Status:\t");
@@ -57,9 +59,10 @@ void loop() {
   Serial.println(theta);
 
   int currentError = currentAngle - theta;
-  currentAngle -= 0.1 * currentError;
-  if (currentAngle > 180) {
-    currentAngle = 180;
+  currentAngle -= 0.5 * currentError;
+  currentAngle = largestVal - currentAngle;
+  if (currentAngle > largestVal) {
+    currentAngle = largestVal;
   }
   if (currentAngle < 0) {
     currentAngle = 0;
