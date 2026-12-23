@@ -19,3 +19,6 @@ ESP-NOW
 
 # Building the file
 `g++ -std=c++20 -Iinclude ./testing/main.cpp ./utils/calculation.hpp -o test_program`
+
+# MVP 1 (One working finger) Demo video:
+https://drive.google.com/file/d/1w0Rp5kc696thki3nqrAjq5OCEcoJ4knn/view?usp=sharing
